@@ -5,7 +5,7 @@
 `uncertanty-propagation` is a small Python library for analysing lab data. Values carry their uncertainty through any arithmetic, and the result's uncertainty follows Gaussian error propagation with respect to the independent inputs $x_i$:
 
 $$
-\Delta f = \sqrt{\sum_i \left( \frac{\partial f}{\partial x_i}\, \Delta x_i \right)^2 }
+\Delta f = \sqrt{\sum_i \left( \frac{\partial f}{\partial x_i}~ \Delta x_i \right)^2 }
 $$
 
 The partial derivatives are computed automatically with **forward-mode automatic differentiation**: every value carries its derivatives with respect to all inputs. As a result, correlations are handled correctly, even when the same quantity appears more than once in a calculation.
