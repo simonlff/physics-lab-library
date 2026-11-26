@@ -1,8 +1,10 @@
-# uncertanty-propagation
+# physics-lab-library
 
 **Uncertainty propagation for lab courses that handles correlations correctly.**
 
-`uncertanty-propagation` is a small Python library for analysing lab data. Values carry their uncertainty through any arithmetic, and the result's uncertainty follows Gaussian error propagation with respect to the independent inputs $x_i$:
+Requires Python 3.12 or newer and NumPy.
+
+`physics-lab-library` is a small Python library for analysing lab data. Values carry their uncertainty through any arithmetic, and the result's uncertainty follows Gaussian error propagation with respect to the independent inputs $x_i$:
 
 $$
 \Delta f = \sqrt{\sum_i \left( \frac{\partial f}{\partial x_i}~ \Delta x_i \right)^2 }
@@ -21,7 +23,7 @@ x + x   # Scalar(x + x: 4 ± 0.2)    naive propagation: ± 0.141
 
 ## Background
 
-`uncertanty-propagation` was written for **PAP 2** (Physikalisches Anfängerpraktikum 2) at **Heidelberg University**.
+`physics-lab-library` was written for **PAP 2** (Physikalisches Anfängerpraktikum 2) at **Heidelberg University**.
 
 The first version applied the textbook formula at every step and treated all contributions as independent. That breaks as soon as a variable appears more than once (see above). This was fixed by having every value remember its partial derivatives with respect to all original inputs, and pushing those derivatives through each operation with the chain rule. Only later was it realized that this is exactly forward-mode automatic differentiation: dual numbers had been reinvented along the way.
 
@@ -120,8 +122,6 @@ A companion LaTeX/Typst helper is also planned. It would generate report boilerp
 - Only arithmetic operators are supported so far. There are no elementary functions yet.
 - `Scalar * Vector`, with the `Scalar` on the **left**, raises a `TypeError`. Write `Vector * Scalar` instead.
 - In `5 - m` or `5 / m`, with a plain number on the left, the `Measurement` loses its unit.
-- An uncertain exponent prints a leftover debug message (`Full exp called!`).
-- Rounded output can show floating-point artifacts, e.g. `0.013000000000000001`.
 
 ---
 
