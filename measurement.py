@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from scalar import Scalar
 from vector import Vector, MeanOptions, PROPAGATED, SEM, BOTH
 from typing import Any, Self, override

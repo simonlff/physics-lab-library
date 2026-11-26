@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from scalar import Scalar
 from typing import Callable, Self
 from enum import Enum

@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from math import sqrt, log, log10, ceil, floor
 import numpy as np
 
@@ -172,7 +174,6 @@ class Scalar:
                     other.value * (self.value ** (other.value - 1)) * self._dep.get(u, 0.0)
                 )
         else:
-            print("Full exp called!")
             out_value = self.value**other.value
             out_name = f"{self.name} ** {other.name}"
             out = Scalar(out_value, out_name)
